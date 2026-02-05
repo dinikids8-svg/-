@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTC ลงเวลา</title>
+
+<style>
+body{
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg,#1e3c72,#2a5298);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:0;
+}
+
+.card{
+  background:#fff;
+  width:100%;
+  max-width:360px;
+  padding:25px;
+  border-radius:16px;
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+  text-align:center;
+}
+
+h2{
+  margin-top:0;
+  color:#1e3c72;
+}
+
+input, select{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:16px;
+}
+
+.btn-group{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+
+button{
+  flex:1;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  font-weight:bold;
+  color:#fff;
+  cursor:pointer;
+}
+
+.in{
+  background:#2ecc71;
+}
+
+.out{
+  background:#e74c3c;
+}
+
+.footer{
+  margin-top:15px;
+  font-size:12px;
+  color:#888;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>ระบบลงเวลา<br>ศูนย์ควบคุม</h2>
+
+  <input id="emp" placeholder="รหัสพนักงาน">
+
+  <select id="shift">
+    <option value="0-8">กะ 0 - 8</option>
+    <option value="8-16">กะ 8 - 16</option>
+    <option value="16-24">กะ 16 - 24</option>
+  </select>
+
+  <div class="btn-group">
+    <button class="in" onclick="send('IN')">เข้าเวร</button>
+    <button class="out" onclick="send('OUT')">ออกเวร</button>
+  </div>
+
+  <div class="footer">
+    CTC Attendance System
+  </div>
+</div>
+
+<script>
+function send(type){
+  const emp = document.getElementById("emp").value;
+  if(!emp){
+    alert("กรุณากรอกรหัสพนักงาน");
+    return;
+  }
+
+  fetch("https://script.google.com/macros/s/AKfycbyQQwMssB0QS1IW1H19wIiurZ0wuRfeIPe0t3I86vVA4BX_DsPn0rav0QXfhsAHk5KI/exec",{
+    method:"POST",
+    body:JSON.stringify({
+      emp_id: emp,
+      name:"",
+      shift: document.getElementById("shift").value,
+      type:type
+    })
+  })
+  .then(()=>alert("บันทึกเรียบร้อย"))
+  .catch(()=>alert("เชื่อมต่อไม่ได้"));
+}
+</script>
+
+</body>
+</html>
